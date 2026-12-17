@@ -20,6 +20,17 @@ a, button {
   transition: all 0.2s ease-in-out;
 }
 
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--color-pandaAccent);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+::selection {
+  background-color: var(--color-pandaCream);
+  color: var(--color-pandaBrown);
+}
+
 img {
   border-radius: 1rem;
 }
@@ -39,4 +50,3 @@ h2 {
 p {
   @apply leading-relaxed text-pandaBrown/90;
 }
-
