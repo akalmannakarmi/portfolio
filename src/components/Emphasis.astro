@@ -1,0 +1,7 @@
+---
+interface Props {
+  accent?: boolean;
+}
+const { accent = false } = Astro.props;
+---
+<span class={accent ? "font-semibold text-pandaRed" : "font-semibold"}><slot /></span>

@@ -1,0 +1,11 @@
+---
+interface Props {
+  wide?: boolean;
+  narrow?: boolean;
+  class?: string;
+}
+const { wide = false, narrow = false, class: className = "" } = Astro.props;
+---
+<section class:list={["mx-auto py-16 px-4 sm:px-8", narrow ? "max-w-3xl" : wide ? "max-w-5xl xl:max-w-7xl" : "max-w-5xl", className]}>
+  <slot />
+</section>
