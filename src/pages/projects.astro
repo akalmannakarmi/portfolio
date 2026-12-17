@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import Section from "../components/Section.astro";
+import PageHeader from "../components/PageHeader.astro";
 import type { ProjectFrontmatter } from "../types/project.ts";
 
 const modules = import.meta.glob("./projects/*.mdx", { eager: true });
@@ -16,7 +18,7 @@ const projects: ProjectFrontmatter[] = Object.entries(modules)
   })
   .sort((a, b) => (b.order ?? 0) - (a.order ?? 0));
 
-const categoryOrder = ["personal", "prixa", "client", "other"]; 
+const categoryOrder = ["qbits", "personal", "prixa", "client", "other"];
 
 // Extract unique categories and sort according to custom order
 const categories = [...new Set(projects.map((p) => p.category))]
@@ -29,14 +31,12 @@ const categories = [...new Set(projects.map((p) => p.category))]
 ---
 
 
-<BaseLayout title="Projects | Akal Man Nakarmi" description="A curated collection of my web development work, featuring full-stack applications, automation tools, dashboards, and CMS platforms built with Django, FastAPI, React, Flutter, PostgreSQL, and more. Explore personal projects and real-world solutions I’ve designed and developed.">
-  <section class="xl:max-w-7xl max-w-5xl mx-auto py-16 px-4 sm:px-8">
-
-    <h1 class="text-4xl font-heading text-pandaRed mb-6 text-center">Projects</h1>
-
-    <p class="text-lg text-center text-pandaBrown mb-12 max-w-3xl mx-auto">
-      A collection of things I’ve built, tweaked, and learned from — spanning web apps, automation scripts, and riced setups.
-    </p>
+<BaseLayout title="Projects | Akal Man Nakarmi" description="A curated collection of my work: production AI commerce platforms, full-stack apps, LLM-to-neural-network experiments, automation tools, and dashboards built with FastAPI, Next.js, Django, Zig, AWS, and more.">
+  <Section wide>
+    <PageHeader
+      title="Projects"
+      subtitle="A collection of things I’ve built, tweaked, and learned from, spanning web apps, AI tools, automation scripts, and riced setups."
+    />
 
     {categories.map((cat) => {
       const catProjects = projects.filter((p) => p.category === cat);
@@ -47,7 +47,7 @@ const categories = [...new Set(projects.map((p) => p.category))]
             {cat.charAt(0).toUpperCase() + cat.slice(1)} Projects
           </h2>
 
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-12">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             {catProjects.map((proj) => (
               <ProjectCard {...proj} link={proj.url} />
             ))}
@@ -55,6 +55,5 @@ const categories = [...new Set(projects.map((p) => p.category))]
         </section>
       );
     })}
-  </section>
+  </Section>
 </BaseLayout>
-

@@ -1,0 +1,57 @@
+---
+title: "Saney"
+tech: "FastAPI, Next.js, React, TypeScript, PostgreSQL, Redis, AWS (ECS, SQS, RDS, S3, SES)"
+description: "An AI chatbot + online storefront platform for social commerce. I build payments, AI credit billing, audit logging, admin tooling, and cloud infrastructure at Qbits."
+category: "qbits"
+order: 300
+---
+
+import image from "../../../public/assets/saney-dashboard.webp";
+export { image };
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+export const { description } = frontmatter;
+
+<BaseLayout title="Saney | Projects" image={image} description={description}>
+  <section class="max-w-3xl mx-auto py-12">
+    <h1 class="text-4xl font-heading text-pandaRed mb-4">Saney</h1>
+    <p class="text-pandaBrown mb-6">
+      <strong>Saney</strong> is an all-in-one AI chatbot and online storefront platform built by
+      <strong>Quantumbits Pvt Ltd (Qbits)</strong> for social-commerce sellers in Nepal. It unifies
+      Facebook, Instagram, WhatsApp, and TikTok conversations with a catalog-aware AI sales agent,
+      a customizable storefront, local payment gateways, order management, and courier delivery,
+      all from one dashboard.
+    </p>
+
+    <p class="text-pandaBrown mb-6">
+      I joined Qbits in <strong>March 2026</strong> as a <strong>Mid-level Full Stack Developer</strong>,
+      working primarily with <strong>FastAPI</strong> and <strong>Next.js</strong>. Being at a startup
+      means I get to work across the stack, from backend services and the admin panel to CI/CD and
+      AWS infrastructure such as <strong>ECS, SQS, RDS, S3, SES, Secrets Manager, and Route 53</strong>.
+    </p>
+
+    <p class="text-pandaBrown mb-3"><strong>What I've worked on at Qbits:</strong></p>
+    <ul class="list-disc list-inside text-pandaBrown/90 mb-6 space-y-1">
+      <li>💳 Built <strong>Khalti and eSewa payment integrations</strong> for checkout and subscriptions, plus payment-method settings and vendor payout flows with balance and fee handling</li>
+      <li>🪙 Designed the <strong>AI credit ledger and per-action metering</strong>, with credit bundles, purchase flows, usage history, admin reporting, and expiry notifications</li>
+      <li>🔍 Implemented request-level <strong>audit logging middleware</strong> that captures every mutating API call with actor, organization, and store context, backed by a searchable admin view</li>
+      <li>🛠️ Shipped <strong>admin panel</strong> features including role-based access, dashboard views, invoice endpoints, filters, and organization/workspace tenancy</li>
+      <li>🎨 Built a <strong>Puck-based drag-and-drop storefront template customizer</strong> with onboarding template picker and custom domains</li>
+      <li>📦 Developed a <strong>delivery options engine</strong> (fixed-price and courier quotes) across storefront checkout and the AI sales agent</li>
+      <li>📧 Built the <strong>email notification system</strong> with branded Jinja templates for orders, credits, subscriptions, and account events</li>
+      <li>⚡ Refactored the frontend into a feature-based structure and improved performance with query grouping, server-side caching, auth token caching, and parallelized conversations</li>
+      <li>🤖 Made targeted improvements to the <strong>bot workflow</strong>: delivery options in the sales agent, datetime awareness, bot health endpoints, and tracing fixes</li>
+    </ul>
+
+    <p class="text-pandaBrown mb-6">
+      The platform is built with <strong>FastAPI</strong>, <strong>SQLAlchemy</strong>, and
+      <strong>PostgreSQL</strong> on the backend; <strong>Next.js</strong>, <strong>React</strong>,
+      <strong>TypeScript</strong>, and <strong>Tailwind CSS</strong> on the frontend; and runs on
+      <strong>AWS</strong> with Docker, Redis, SQS, and ECS.
+    </p>
+
+    <p class="mt-4">
+      🔗 <a class="text-pandaRed underline" href="https://saney.io" target="_blank">Visit Saney</a>
+    </p>
+  </section>
+</BaseLayout>

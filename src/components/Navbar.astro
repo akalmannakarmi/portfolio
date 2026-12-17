@@ -1,40 +1,75 @@
-<nav class="sticky top-0 z-50 bg-pandaLight/80 backdrop-blur-md shadow-sm">
-  <div class="max-w-6xl mx-auto flex justify-between items-center py-4 px-6">
-    <a href="/" class="text-3xl font-heading text-pandaRed hover:opacity-80 transition">🐾 Akal</a>
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/projects", label: "Projects" },
+  { href: "/contact", label: "Contact" },
+];
+const isActive = (href: string) => path === href || path.startsWith(href + "/");
+---
 
-    <ul class="hidden md:flex gap-8 text-pandaBrown font-medium">
-      <li><a href="/about" class="hover:text-pandaRed transition">About</a></li>
-      <li><a href="/services" class="hover:text-pandaRed transition">Services</a></li>
-      <li><a href="/projects" class="hover:text-pandaRed transition">Projects</a></li>
-      <li><a href="/devlog" class="hover:text-pandaRed transition">Devlog</a></li>
-      <li><a href="/contact" class="hover:text-pandaRed transition">Contact</a></li>
+<nav class="sticky top-0 z-50 bg-pandaLight/85 backdrop-blur-md border-b border-pandaBrown/10">
+  <div class="max-w-5xl mx-auto flex justify-between items-center py-4 px-4 sm:px-8">
+    <a href="/" class="text-2xl font-heading text-pandaRed hover:opacity-80">🐾 Akal</a>
+
+    <ul class="hidden md:flex items-center gap-8 text-pandaBrown font-medium">
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? "page" : undefined}
+            class={isActive(link.href) ? "text-pandaRed" : "hover:text-pandaRed"}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
     </ul>
 
-    <button id="menu-button"
-      class="md:hidden text-pandaRed text-3xl focus:outline-none"
+    <button
+      id="menu-button"
+      class="md:hidden text-pandaRed text-3xl cursor-pointer"
       aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
     >
       ☰
     </button>
   </div>
 
-  <div id="mobile-menu" class="hidden md:hidden flex flex-col gap-4 bg-pandaCream/90 px-6 py-4 text-center shadow-md">
-    <a href="/about" class="block py-2 hover:text-pandaRed transition">About</a>
-    <a href="/services" class="block py-2 hover:text-pandaRed transition">Services</a>
-    <a href="/projects" class="block py-2 hover:text-pandaRed transition">Projects</a>
-    <a href="/blog" class="block py-2 hover:text-pandaRed transition">Blog</a>
-    <a href="/contact" class="block py-2 hover:text-pandaRed transition">Contact</a>
+  <div id="mobile-menu" hidden class="md:hidden flex flex-col gap-1 bg-pandaCream/95 px-4 py-4 border-b border-pandaBrown/10">
+    {links.map((link) => (
+      <a
+        href={link.href}
+        aria-current={isActive(link.href) ? "page" : undefined}
+        class:list={[
+          "py-2 px-3 rounded-lg hover:bg-pandaLight/60 text-center",
+          isActive(link.href) ? "text-pandaRed font-semibold" : "",
+        ]}
+      >
+        {link.label}
+      </a>
+    ))}
   </div>
 </nav>
 
 <script is:inline>
-  const button = document.getElementById('menu-button');
-  const menu = document.getElementById('mobile-menu');
+  const button = document.getElementById("menu-button");
+  const menu = document.getElementById("mobile-menu");
 
-  button.addEventListener('click', () => {
-    const open = !menu.classList.contains('hidden');
-    menu.classList.toggle('hidden');
-    button.textContent = open ? '☰' : '✕';
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    menu.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = open ? "✕" : "☰";
+  });
+
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = "☰";
+    });
   });
 </script>
-

@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  class?: string;
+}
+const { title, subtitle, class: className = "" } = Astro.props;
+---
+<header class:list={["text-center", subtitle ? "mb-12" : "mb-6", className]}>
+  <h1 class="text-4xl font-heading text-pandaRed">{title}</h1>
+  {subtitle && <p class="text-lg text-pandaBrown mt-4 max-w-3xl mx-auto">{subtitle}</p>}
+</header>

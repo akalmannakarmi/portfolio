@@ -1,12 +1,16 @@
 ---
+interface Props {
+  skill: string;
+  level: 1 | 2 | 3 | 4 | 5;
+}
+
 const { skill, level } = Astro.props;
-// level: number (1–5)
 const filled = Array(level).fill("★");
 const empty = Array(5 - level).fill("☆");
 ---
-<div class="flex items-center justify-between w-full sm:w-80 bg-pandaCream/60 rounded-xl px-4 py-2 mb-2 shadow-sm">
+<div class="flex items-center justify-between gap-4 w-full bg-pandaCream/60 border border-pandaBrown/10 rounded-2xl px-4 py-2.5 shadow-sm">
   <span class="font-medium text-pandaBrown">{skill}</span>
-  <span class="text-pandaRed text-lg tracking-wider">
+  <span class="text-pandaRed text-base tracking-wider shrink-0">
     {filled.join("")}{empty.join("")}
   </span>
 </div>
