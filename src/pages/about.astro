@@ -30,12 +30,29 @@ import SkillStars from "../components/SkillStars.astro";
     </p>
 
     <p class="text-lg mb-4">
-      After leaving Prixa, I took a break to focus on personal projects and self-learning — diving deep into
+      In <span class="font-semibold">March 2026</span>, I joined <span class="font-semibold">Quantumbits Pvt Ltd (Qbits)</span>
+      as a <span class="font-semibold">Mid-level Full Stack Developer</span>, working on
+      <span class="font-semibold">Saney</span> — an AI chatbot and online storefront platform for
+      social-commerce sellers. Being at a startup means I get to work across the whole stack, from
+      <span class="font-semibold">FastAPI</span> and <span class="font-semibold">Next.js</span> features to
+      <span class="font-semibold">AWS</span> — ECS, SQS, RDS, S3, SES, Secrets Manager, and Route 53 — along with
+      CI/CD. My work there spans payment gateways, AI credit tracking, audit logging, the admin panel,
+      a drag-and-drop storefront template customizer, email notifications, delivery options, and bot workflow improvements.
+    </p>
+
+    <p class="text-lg mb-4">
+      Before Qbits, I worked on personal projects and self-learning — diving deep into
       <span class="font-semibold">automation</span>, <span class="font-semibold">Boto3</span>,
       <span class="font-semibold">Cloudflare</span>, and <span class="font-semibold">Linux customization</span>
-      (my Arch setup is my happy place 🐧). Lately, I’ve been building small tools, automating workflows, and exploring
-      low-level languages like <span class="font-semibold">Zig</span> and <span class="font-semibold">Rust</span>,
-      just to see how far I can push minimalism.
+      (my Arch setup is my happy place 🐧).
+    </p>
+
+    <p class="text-lg mb-4">
+      I recently completed my <span class="font-semibold">bachelor's degree</span>. My final-year project,
+      <span class="font-semibold">Alife</span>, was about a different kind of efficiency: distilling an LLM's
+      behavior into a tiny neural network so an artificial-life simulation can run fully offline at high tick
+      rates. We built it in <span class="font-semibold">Zig</span> with a hand-rolled neural trainer and shipped
+      prebuilt Linux and Windows binaries for anyone to run locally.
     </p>
 
     <p class="text-lg mb-8">
@@ -46,25 +63,27 @@ import SkillStars from "../components/SkillStars.astro";
 
     <h2 class="text-3xl font-heading text-pandaRed mb-4">🧠 Core Skills</h2>
     <div class="grid sm:grid-cols-2 gap-3 mb-10">
-      <SkillStars skill="Python 🐍" level={4} />
+      <SkillStars skill="Python 🐍" level={5} />
+      <SkillStars skill="FastAPI" level={5} />
       <SkillStars skill="Django / DRF" level={4} />
-      <SkillStars skill="FastAPI" level={4} />
       <SkillStars skill="Flask" level={4} />
-      <SkillStars skill="React" level={3} />
-      <SkillStars skill="Next.js" level={3} />
-      <SkillStars skill="TailwindCSS" level={3} />
-      <SkillStars skill="Docker" level={4} />
-      <SkillStars skill="Cloudflare / AWS" level={4} />
-      <SkillStars skill="Linux / Arch / Btrfs" level={4} />
-      <SkillStars skill="Automation (Boto3, Shell)" level={4} />
+      <SkillStars skill="Next.js" level={4} />
+      <SkillStars skill="React" level={4} />
+      <SkillStars skill="TailwindCSS" level={4} />
       <SkillStars skill="SQL & Databases" level={4} />
+      <SkillStars skill="Docker" level={4} />
+      <SkillStars skill="AWS (ECS, SQS, RDS, S3)" level={4} />
+      <SkillStars skill="CI/CD (GitHub Actions)" level={4} />
+      <SkillStars skill="Automation (Boto3, Shell)" level={4} />
+      <SkillStars skill="Linux / Arch / Btrfs" level={4} />
+      <SkillStars skill="AI / LLM Integration" level={4} />
     </div>
 
     <h2 class="text-3xl font-heading text-pandaRed mb-4">⚙️ Other Tools & Interests</h2>
     <div class="p-6 mb-10">
       <ul class="list-disc list-inside space-y-2 text-lg">
         <li>
-          Exploring low-level languages like <span class="font-semibold">Zig</span>, <span class="font-semibold">Rust</span>, and <span class="font-semibold">C/C++</span>.
+          Exploring low-level languages like <span class="font-semibold">Zig</span>, <span class="font-semibold">Rust</span>, and <span class="font-semibold">C/C++</span> — Alife’s engine and trainer are written in Zig.
         </li>
         <li>
           Working with <span class="font-semibold">HTMX</span>, <span class="font-semibold">Nginx</span>, and building lightweight internal tools.
@@ -73,14 +92,15 @@ import SkillStars from "../components/SkillStars.astro";
           Refining Linux workflows, dotfiles, and minimal development setups.
         </li>
         <li>
-          Practicing automation, scripting, and DevOps tasks with <span class="font-semibold">GitHub Actions</span> and <span class="font-semibold">Docker Compose</span>.
+          Practicing automation and DevOps with <span class="font-semibold">GitHub Actions</span>, <span class="font-semibold">Docker</span>, and <span class="font-semibold">AWS</span>.
         </li>
       </ul>
     </div>
 
     <h2 class="text-3xl font-heading text-pandaRed mb-4">🌿 Currently</h2>
     <p class="text-lg">
-      I’m taking time to learn, build, and refine my setup — from coding tools to deployment pipelines.
+      I’m building Saney at Qbits, learning something new across the stack every week, and polishing
+      <span class="font-semibold">Alife</span> and other experiments in AI tooling and low-level systems.
       No rush, no noise — just small steps toward cleaner, better systems.
     </p>
   </section>
