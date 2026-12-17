@@ -1,17 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactCard from "../components/ContactCard.astro";
+import Section from "../components/Section.astro";
+import PageHeader from "../components/PageHeader.astro";
 ---
 
 <BaseLayout title="Contact | Akal" url="https://akal.com.np/contact">
-  <section class="max-w-3xl mx-auto py-16 px-4 sm:px-8 text-center">
-    <h1 class="text-4xl font-heading text-pandaRed mb-6">Let’s Connect 🐾</h1>
+  <Section narrow class="text-center">
+    <PageHeader
+      title="Let’s Connect 🐾"
+      subtitle="I’m always open to collaborations, interesting projects, or just chatting about tech, automation, or red pandas."
+    />
 
-    <p class="text-lg text-pandaBrown mb-8">
-      I’m always open to collaborations, interesting projects, or just chatting about tech, automation, or red pandas.
-    </p>
-
-    <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-6">
+    <div class="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-4">
       <ContactCard
         title="Email"
         icon="📧"
@@ -44,5 +45,5 @@ import ContactCard from "../components/ContactCard.astro";
         Drop me a friendly <span class="font-heading text-pandaRed">email</span>. I reply faster than a red panda climbs trees 🦊🌿
       </p>
     </div>
-  </section>
+  </Section>
 </BaseLayout>

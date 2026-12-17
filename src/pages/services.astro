@@ -1,18 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ServiceCard from "../components/ServiceCard.astro";
+import Section from "../components/Section.astro";
+import PageHeader from "../components/PageHeader.astro";
 ---
 
 <BaseLayout title="Services | Akal Man Nakarmi" description="Explore the services I offer, including full-stack web development, DevOps deployments, automation scripting, UI/UX design, Linux optimization, and technical consulting. I build fast, reliable, and minimal solutions tailored for modern teams and developers.">
-  <section class="max-w-5xl mx-auto py-16 px-4 sm:px-8">
-    <h1 class="text-4xl font-heading text-pandaRed mb-6 text-center">Services</h1>
-    <p class="text-lg text-center text-pandaBrown mb-12 max-w-3xl mx-auto">
-      I build things that work: fast, simple, and dependable.
-      Whether it’s web apps, automation scripts, or deployments, I focus on
-      efficiency and smooth developer experiences.
-    </p>
+  <Section>
+    <PageHeader
+      title="Services"
+      subtitle="I build things that work: fast, simple, and dependable. Whether it’s web apps, automation scripts, or deployments, I focus on efficiency and smooth developer experiences."
+    />
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       <ServiceCard
         title="Full-Stack Web Development"
         icon="💻"
@@ -43,6 +43,5 @@ import ServiceCard from "../components/ServiceCard.astro";
         icon="🧠"
         description="Helping teams or individuals refine codebases, improve deployments, or adopt lightweight stacks." />
     </div>
-  </section>
+  </Section>
 </BaseLayout>
-
