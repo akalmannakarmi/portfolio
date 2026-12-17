@@ -16,7 +16,7 @@ export const { description } = frontmatter;
   <section class="max-w-3xl mx-auto py-12">
     <h1 class="text-4xl font-heading text-pandaRed mb-4">Alife</h1>
     <p class="text-pandaBrown mb-6">
-      <strong>Alife</strong> is my final-year bachelor's project — a deterministic 2D artificial-life
+      <strong>Alife</strong> is my final-year bachelor's project: a deterministic 2D artificial-life
       simulation where a small neural network learns to imitate an LLM's in-game decisions, then
       runs the full simulation locally and offline at real-time speed. It was built with
       <strong>Sanish Maharjan</strong> as a BCA final-year project.
@@ -27,7 +27,7 @@ export const { description } = frontmatter;
       the network. Alife replaces the LLM with a <strong>53 KB policy network</strong> trained through
       behavioural cloning: during a data-collection phase, an LLM decides for every agent each tick,
       and every observation–action pair is logged. A from-scratch trainer then learns to reproduce
-      those decisions, and the resulting network loads back as a drop-in brain — no API keys, no cloud,
+      those decisions, and the resulting network loads back as a drop-in brain with no API keys, no cloud,
       no per-tick cost.
     </p>
 
@@ -43,12 +43,12 @@ export const { description } = frontmatter;
       <li>🧠 Designed an end-to-end <strong>LLM-to-tiny-NN distillation pipeline</strong>: simulate, collect, train, export, replay</li>
       <li>📊 Trained a 180 → 64 → 26 network on <strong>1.48M observation–action pairs</strong>, reaching <strong>92.34% held-out accuracy</strong></li>
       <li>⚙️ Built the simulation engine in <strong>Zig</strong> with a raylib desktop GUI and headless CLI</li>
-      <li>🧮 Implemented a <strong>pure-Zig neural trainer</strong> — hand-rolled backprop, Adam, softmax cross-entropy, and gradient checks — with no ML framework</li>
+      <li>🧮 Implemented a <strong>pure-Zig neural trainer</strong> with hand-rolled backprop, Adam, softmax cross-entropy, and gradient checks, and no ML framework</li>
       <li>🚀 Hit <strong>87–117 fps</strong> on a 1024×1024 grid with 1024 agents in ReleaseFast</li>
       <li>📡 Built a multi-provider headless data-collection daemon with parallel worlds, rate limiting, key rotation, and crash-safe resume</li>
       <li>🔌 Built an OpenAI-compatible FastAPI brain server with local policy handlers for testing without external API calls</li>
       <li>📈 Built an offline analytics dashboard and experiment-matrix runner to compare LLM and neural-network brains side by side</li>
-      <li>📦 Shipped a clone-and-run distro with <strong>Linux and Windows binaries</strong>, 9 trained brains, and checksums — verified with 566 passing tests</li>
+      <li>📦 Shipped a clone-and-run distro with <strong>Linux and Windows binaries</strong>, 9 trained brains, and checksums, verified with 566 passing tests</li>
     </ul>
 
     <p class="text-pandaBrown mb-6">
